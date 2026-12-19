@@ -2,10 +2,7 @@ package com.ananyo.razorpay.merchant.entity;
 
 import com.ananyo.razorpay.common.entity.BaseEntity;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -19,6 +16,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Customer extends BaseEntity {
 
     @Id
@@ -36,7 +34,7 @@ public class Customer extends BaseEntity {
     private String email;
 
     @Column(length = 20)
-    private String contactNumber;
+    private String phone;
 
     private LocalDateTime deletedAt;
 }
