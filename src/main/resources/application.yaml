@@ -13,7 +13,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
@@ -38,6 +38,12 @@ spring:
         spring.json.trusted.packages: "com.ananyo.razorpay.*"
         spring.json.use.type.headers: false
         spring.json.value.default.type: java.util.LinkedHashMap
+    listener:
+      ack-mode: manual
+
+threads:
+  virtual:
+    enabled: true
 
 vault:
   master-key: qDesq+pkvkHgHl+Ljctb6drLJapOgjo+4YxDy68U9+s=
@@ -70,10 +76,14 @@ app:
     method: fixed
     usecase:
       api-key:
-        requests-per-minute: 2
+        requests-per-minute: 200
   kafka:
     topics:
       payment: payment.events
       order: order.events
       refund: refund.events
       settlement: settlement.events
+  webhook:
+    delivery:
+      redis-key: "webhook-retry"
+      poll-batch-size: 100

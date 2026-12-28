@@ -16,7 +16,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @AllArgsConstructor
-@NoArgsConstructor
+@RequiredArgsConstructor
 @Builder
 public class WebhookEvent extends BaseEntity {
 
@@ -44,6 +44,7 @@ public class WebhookEvent extends BaseEntity {
     @Column(nullable = false)
     private WebhookEventStatus status;
 
+    @Builder.Default
     @Column(nullable = false)
     private Integer attempts = 0;
 

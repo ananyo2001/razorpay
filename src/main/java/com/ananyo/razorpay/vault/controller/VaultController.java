@@ -5,6 +5,7 @@ import com.ananyo.razorpay.vault.dto.request.TokenizeRequest;
 import com.ananyo.razorpay.vault.dto.response.TokenizeResponse;
 import com.ananyo.razorpay.vault.service.VaultService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.Value;
@@ -21,6 +22,7 @@ import java.util.UUID;
 @RequestMapping("/v1/vault")
 @SecurityRequirement(name = "basicAuth")
 @RequiredArgsConstructor
+@Tag(name = "🛅Vault Services", description = "Used for Vault related services for storing PAN")
 public class VaultController {
 
     private final VaultService vaultService;
