@@ -40,10 +40,11 @@ spring:
         spring.json.value.default.type: java.util.LinkedHashMap
     listener:
       ack-mode: manual
+  threads:
+    virtual:
+      enabled: true
 
-threads:
-  virtual:
-    enabled: true
+
 
 vault:
   master-key: qDesq+pkvkHgHl+Ljctb6drLJapOgjo+4YxDy68U9+s=

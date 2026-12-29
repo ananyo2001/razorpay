@@ -3,7 +3,7 @@ package com.ananyo.razorpay.operations.webhook;
 import com.ananyo.razorpay.common.dto.WebhookTarget;
 import com.ananyo.razorpay.common.enums.WebhookEventStatus;
 import com.ananyo.razorpay.common.util.SignerUtil;
-import com.ananyo.razorpay.merchant.api.MerchantWebhookApi;
+import com.ananyo.razorpay.merchant.api.MerchantLookupService;
 import com.ananyo.razorpay.operations.entity.WebhookEvent;
 import com.ananyo.razorpay.operations.repository.WebhookEventRepository;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +26,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class WebhookKafkaConsumer {
 
-    private final MerchantWebhookApi merchantWebhookApi;
+    private final MerchantLookupService merchantWebhookApi;
     private final ObjectMapper objectMapper;
     private final SignerUtil signerUtil;
     private final WebhookEventRepository webhookEventRepository;
